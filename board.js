@@ -15,7 +15,7 @@ async function loadNowPlaying() {
     const data = await fetchJSON(tmdbUrl("movie/now_playing", { region: "KR" }));
     setState(board, "done", "");
     movies = data.results.map(toMovie);
-    renderCards(getView());   // 0건이면 #3의 빈 결과 문구
+    renderCards(getView());   
   } catch (err) {
     setState(board, "error", "목록을 불러오지 못했습니다(" + err.message + ")");
   }
