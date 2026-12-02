@@ -6,7 +6,7 @@
 let movies = [];
 const liked = loadLiked();
 
-// board.js : 상영 중 목록 불러오기(기본형)
+
 async function loadNowPlaying() {
   const board = document.getElementById("board");
   if (!board) return;
@@ -38,8 +38,7 @@ function getView() {
   return sortBy(movies, key, key !== "title");
 }
 
-// TODO 필수 1: 이 renderCards를 #3의 renderCards로 바꾸기(평점 배지, 대체 표지, ♥ 버튼. 맨 아래 바꿔야 하는 4 곳)
-// renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
+
 function renderCards(list) {
   const board = document.getElementById("board");
   if (!board) return;
@@ -51,19 +50,18 @@ function renderCards(list) {
     if (m.rating >= 8) {
       card.classList.add("hot");
     }
-    // 포스터가 없으면 대체 표지(제목 첫 글자)
+  
     let poster = `<div class="poster-fallback">${escapeHTML(m.title[0])}</div>`;
     if (m.poster !== null) {
       poster = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${escapeHTML(m.title)} 포스터">`;
     }
-    // 평가가 하나도 없는 영화(평점 0)는 숫자 대신 "평점 없음"
+ 
     let rating = "평점 없음";
     if (m.rating > 0) {
       rating = m.rating.toFixed(1);
     }
     const likeClass = liked.includes(Number(m.id)) ? "like liked" : "like";
-    // 카드 전체가 상세로 가는 링크(detail.html?id=영화번호).
-    // ♥ 버튼은 이 링크 안에 넣지 말고, #3처럼 <article> 카드와 location.href로 바꾼 뒤에 넣습니다
+  
     card.innerHTML = `
       ${poster}
       <span class="badge">${rating}</span>
@@ -83,7 +81,7 @@ function renderCards(list) {
   }
 }
 
-// TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
+
 const searchInput = document.getElementById("q");
 if (searchInput) {
   searchInput.addEventListener("keydown", async (e) => {
@@ -106,7 +104,7 @@ if (searchInput) {
   });
 }
 
-// TODO 필수 3: #2의 sortBy와 #3의 getView로 정렬 2가지 이상(검색 결과에도 적용)
+
 const sortSelect = document.getElementById("sort");
 if (sortSelect) {
   sortSelect.addEventListener("change", () => {
@@ -114,7 +112,7 @@ if (sortSelect) {
   });
 }
 
-// TODO 필수 5: #3의 찜(보드 클릭 리스너 하나)을 loadLiked, saveLiked와 영화 id로 옮기고 찜 모두 지우기 버튼
+
 const clearLikedBtn = document.getElementById("clearLiked");
 if (clearLikedBtn) {
   clearLikedBtn.addEventListener("click", () => {
