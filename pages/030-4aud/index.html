@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>그날의 영화표</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="movie-ticket-page">
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main class="ticket-page">
+    <div class="ticket-layout">
+      <div class="ticket-controls">
+        <div class="ticket-heading">
+          <h1>그날의 영화표</h1>
+          <p class="ticket-intro">[SNS 인증] 영화표 이미지 제작</p>
+        </div>
+
+        <form id="movie-search" class="ticket-fields">
+          <label for="q">영화 제목</label>
+          <div class="ticket-search-row">
+            <input id="q" type="search" placeholder="영화명을 검색하세요." maxlength="100" required>
+            <button type="submit">검색</button>
+          </div>
+        </form>
+        <p id="movie-search-status" role="status" hidden></p>
+        <section id="result" class="result" aria-label="영화 검색 결과" hidden></section>
+
+        <div class="ticket-fields ticket-details">
+          <label for="release-date">개봉 날짜</label>
+          <input id="release-date" type="date" min="1888-01-01" max="9999-12-31">
+          <label for="director">감독</label>
+          <input id="director" type="text" maxlength="100">
+          <label for="story">스토리</label>
+          <textarea id="story" rows="4" maxlength="150"
+            placeholder="영화를 검색하면 줄거리가 채워져요. 직접 적어도 돼요."></textarea>
+          <label for="rating">별점</label>
+          <select id="rating">
+            <option value="">선택 안 함</option>
+            <option value="0.5">0.5 / 5</option>
+            <option value="1">1 / 5</option>
+            <option value="1.5">1.5 / 5</option>
+            <option value="2">2 / 5</option>
+            <option value="2.5">2.5 / 5</option>
+            <option value="3">3 / 5</option>
+            <option value="3.5">3.5 / 5</option>
+            <option value="4">4 / 5</option>
+            <option value="4.5">4.5 / 5</option>
+            <option value="5">5 / 5</option>
+          </select>
+          <label for="short-review">한 줄 감상</label>
+          <textarea id="short-review" rows="3" maxlength="120"
+            placeholder="기억에 남는 장면이나 대사를 적어주세요."></textarea>
+          <label for="watched-date">관람 날짜</label>
+          <div class="ticket-date-field">
+            <input id="watched-date" type="date" min="1888-01-01" max="9999-12-31" required>
+            <span id="date-display" aria-hidden="true"></span>
+          </div>
+          <label for="runtime">러닝타임 (분)</label>
+          <input id="runtime" type="number" placeholder="예: 114" min="1" max="9999" step="1" inputmode="numeric">
+          <p id="movie-detail-status" role="status" hidden></p>
+        </div>
+      </div>
+
+      <section class="ticket-preview" aria-label="영화표 미리보기" hidden>
+        <div class="ticket-preview-art">
+          <h2 id="ticket-preview-heading">미리보기</h2>
+          <canvas id="ticket" width="1080" height="2160" role="img" aria-label="관람 인증 영화표 미리보기"></canvas>
+        </div>
+        <button type="button" id="save-ticket" disabled>영화표 이미지 저장</button>
+        <p id="ticket-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <p>자료 출처 · The Movie Database (TMDB)</p>
+  </footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
