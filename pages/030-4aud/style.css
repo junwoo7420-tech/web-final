@@ -1,0 +1,277 @@
+/* 그날의 영화표 전용 스타일. common.css 다음에 읽습니다. */
+body.movie-ticket-page {
+  background: var(--bg, #f6f7f9);
+  color: var(--text, #1f2328);
+  font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic",
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+}
+
+.ticket-page {
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 0 16px 32px;
+}
+
+.ticket-layout {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.ticket-controls,
+.ticket-preview {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+
+.ticket-heading {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line, #e4e7ec);
+}
+
+.ticket-heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.3;
+}
+
+.ticket-intro {
+  margin: 0 0 16px;
+  color: var(--muted, #667085);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.ticket-heading .ticket-intro {
+  margin-bottom: 0;
+}
+
+.ticket-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.ticket-fields label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ticket-details {
+  margin-top: 20px;
+}
+
+.ticket-details label[for="short-review"] {
+  margin-top: 8px;
+}
+
+.ticket-details label span {
+  color: var(--muted, #667085);
+  font-weight: 400;
+}
+
+.ticket-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.ticket-page :is(input, textarea, select, button) {
+  box-sizing: border-box;
+  min-height: 52px;
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.ticket-page :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  color: inherit;
+  background: var(--surface, #fff);
+}
+
+.ticket-page :is(input, textarea)::placeholder {
+  color: var(--muted, #667085);
+  opacity: 1;
+}
+
+.ticket-page textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.ticket-date-field {
+  position: relative;
+}
+
+.ticket-date-field:has(#date-display:not(:empty)):not(:focus-within) #watched-date {
+  color: transparent;
+}
+
+#date-display {
+  position: absolute;
+  inset-inline-start: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ticket-date-field:focus-within #date-display {
+  display: none;
+}
+
+.ticket-page button {
+  padding: 8px 14px;
+  border-color: transparent;
+  background: var(--accent, #2f5bd3);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ticket-page button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.ticket-page button:hover:enabled {
+  border-color: var(--badge, #1f2328);
+}
+
+.ticket-page :focus-visible {
+  outline: 2px solid var(--accent, #2f5bd3);
+  outline-offset: 2px;
+}
+
+#movie-search-status,
+#movie-detail-status,
+#ticket-status {
+  margin: 8px 0 0;
+  color: var(--muted, #667085);
+  font-size: .875rem;
+}
+
+.ticket-page .result {
+  display: grid;
+  gap: 8px;
+  max-height: 270px;
+  margin-top: 12px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 10px;
+  background: var(--bg, #f6f7f9);
+}
+
+.ticket-page .result[hidden] {
+  display: none;
+}
+
+.ticket-page .ticket-movie {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: start;
+  color: inherit;
+  border-color: var(--line, #e4e7ec);
+  background: var(--surface, #fff);
+  overflow-wrap: anywhere;
+}
+
+.ticket-page .ticket-movie:hover:enabled,
+.ticket-page .ticket-movie[aria-pressed="true"] {
+  border-color: var(--accent, #2f5bd3);
+  color: var(--accent, #2f5bd3);
+}
+
+.ticket-movie img {
+  flex: none;
+  width: 32px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.ticket-preview {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+}
+
+.ticket-preview[hidden] {
+  display: none;
+}
+
+.ticket-preview-art {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 24px;
+  width: min(100%, 560px);
+  padding: 28px 16px 24px;
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 10px;
+  background: var(--bg, #f6f7f9);
+}
+
+.ticket-preview h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.ticket-preview-art h2 {
+  margin: 0;
+}
+
+.ticket-preview-art h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: 10px auto 0;
+  background: var(--accent, #2f5bd3);
+}
+
+#ticket {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+}
+
+.ticket-preview-art #ticket {
+  width: min(100%, 360px);
+  filter: drop-shadow(0 4px 6px #0358be26);
+}
+
+#save-ticket {
+  width: min(100%, 560px);
+  margin-top: 12px;
+}
+
+#ticket-status {
+  text-align: center;
+}
+
+#ticket-status:empty {
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .ticket-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ticket-page textarea {
+    min-height: 180px;
+  }
+
+}
