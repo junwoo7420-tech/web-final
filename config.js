@@ -8,6 +8,7 @@ const CONFIG = {
           {id: "iyun31013" , name: "BOX:Best"},
            {id: "bowmouse" , name: "무비 앤 북"},
            {id: "juntaebang882" , name: "전국 식당 지도"},
+           {id: "kimkisongasd7-droid" , name: "애니북 아카이브"},
                             // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
