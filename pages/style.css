@@ -1,0 +1,60 @@
+/* style.css : 이 플러스원 페이지만의 모양(../../common.css 다음에 읽혀 덮어씀).
+   공용 파일(common.css)과 다른 폴더의 파일은 고치지 않습니다. */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.controls input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* 결과 칸 */
+.result {
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.bike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.bike-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bike-card h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.bike-card p {
+  margin: 4px 0;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 360px) {
+  .bike-grid {
+    grid-template-columns: 1fr;
+  }
+}
