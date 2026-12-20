@@ -10,6 +10,7 @@ const CONFIG = {
            {id: "juntaebang882" , name: "전국 식당 지도"},
            {id: "kimkisongasd7-droid" , name: "애니북 아카이브"},      
           {id: "030-4aud" , name: "SNS인증"},
+               {id: "kimss07" , name: "자전거 위치 찾기"},
                             // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
