@@ -1,0 +1,271 @@
+/* style.css: 이 플러스원 페이지에만 적용되는 디자인 */
+
+.theater-main {
+  width: min(100% - 32px, 980px);
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.page-intro {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.intro-copy {
+  margin: 12px 0 0;
+  color: var(--muted, #666);
+  line-height: 1.6;
+}
+
+.search-panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--background, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.search-form button,
+.toolbar button,
+.pagination button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-form .button-secondary,
+.toolbar .button-secondary,
+.pagination .button-secondary {
+  background: var(--surface);
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted, #666);
+  font-size: 0.9rem;
+}
+
+.toolbar select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--background, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.results-section {
+  margin-top: 34px;
+}
+
+.results-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.results-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.result-summary {
+  margin: 6px 0 0;
+  color: var(--muted, #666);
+  font-size: 0.9rem;
+}
+
+.page-indicator {
+  color: var(--muted, #666);
+  font-size: 0.85rem;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.theater-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.card-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-label {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.status-code {
+  color: var(--muted, #666);
+  font-size: 0.75rem;
+}
+
+.theater-card h3 {
+  margin: 12px 0 16px;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.theater-info {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.theater-info div {
+  min-width: 0;
+}
+
+.theater-info dt {
+  margin-bottom: 4px;
+  color: var(--muted, #666);
+  font-size: 0.78rem;
+}
+
+.theater-info dd {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.map-search {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-search:hover {
+  text-decoration: underline;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.pagination span {
+  font-size: 0.9rem;
+}
+
+.source-note {
+  margin-top: 32px;
+  padding: 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.6;
+}
+
+.source-note p {
+  margin: 6px 0;
+  color: var(--muted, #666);
+  font-size: 0.9rem;
+}
+
+.source-note a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  .theater-main {
+    width: min(100% - 24px, 980px);
+    padding-top: 24px;
+  }
+
+  .search-panel {
+    padding: 13px;
+  }
+
+  .search-form button {
+    flex: 1 1 auto;
+  }
+
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theater-card {
+    padding: 15px;
+  }
+}

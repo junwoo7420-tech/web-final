@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 동네 영화관 찾기</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main class="theater-main">
+    <section class="page-intro">
+      <p class="eyebrow">MOVIE THEATER DIRECTORY</p>
+      <h1>우리 동네 영화관 찾기</h1>
+      <p class="intro-copy">
+        행정안전부의 영화상영관 인허가 데이터를 검색하고 확인할 수 있습니다.
+      </p>
+    </section>
+
+    <section class="search-panel" aria-label="영화관 검색">
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="search-input">영화관 이름 또는 주소</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="영화관 이름 또는 주소 검색"
+          autocomplete="off"
+        >
+        <button type="submit">검색</button>
+        <button id="reset-search" class="button-secondary" type="button">초기화</button>
+      </form>
+      <div class="toolbar">
+        <label for="page-size">한 페이지 표시</label>
+        <select id="page-size">
+          <option value="10">10개</option>
+          <option value="20" selected>20개</option>
+          <option value="50">50개</option>
+          <option value="100">100개</option>
+        </select>
+        <button id="reload-button" class="button-secondary" type="button">새로고침</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">영화상영관 목록</h2>
+          <p id="result-summary" class="result-summary">데이터를 불러오기 전입니다.</p>
+        </div>
+        <span id="page-indicator" class="page-indicator">- / - 페이지</span>
+      </div>
+
+      <section id="result" class="result" aria-live="polite"></section>
+
+      <nav class="pagination" aria-label="목록 페이지 이동">
+        <button id="prev-button" class="button-secondary" type="button" disabled>이전</button>
+        <span id="pagination-label">1페이지</span>
+        <button id="next-button" class="button-secondary" type="button">다음</button>
+      </nav>
+    </section>
+
+    <aside class="source-note">
+      <strong>자료 안내</strong>
+      <p>
+        자료 출처: 행정안전부 문화_영화상영관 조회서비스
+        (공공데이터포털). 데이터는 매일 갱신되며, 기준일은 제공기관 안내에 따릅니다.
+      </p>
+      <a href="https://www.data.go.kr/data/15154848/openapi.do" target="_blank" rel="noopener noreferrer">
+        API 상세 정보 확인
+      </a>
+    </aside>
+  </main>
+
+  <footer id="site-footer">
+    <p>자료 출처: 행정안전부 문화_영화상영관 조회서비스</p>
+  </footer>
+
+  <!-- 공용 파일은 수정하지 않고 상대 경로로 불러옵니다. -->
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
